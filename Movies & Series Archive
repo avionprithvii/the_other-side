@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Other Side — a cinematic movie and series recommendation archive curated by Avionprithvii.">
+<meta name="theme-color" content="#07080b">
+
+<title>THE OTHER SIDE — Avionprithvii</title>
+
+<style>
+/* =========================================================
+   THE OTHER SIDE
+   AVIONPRITHVII
+   CINEMATIC VHS / SUPERNATURAL ARCHIVE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(105, 12, 24, 0.24), transparent 35%),
+        linear-gradient(180deg, #08090d 0%, #040508 100%);
+    color: #e7dfd2;
+    font-family: Georgia, "Times New Roman", serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* CRT scanlines */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.10;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,0.08) 0px,
+            rgba(255,255,255,0.08) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+}
+
+/* Film grain */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.06;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.8) 0.6px, transparent .7px);
+    background-size: 5px 5px;
+}
+
+:root {
+    --black: #050609;
+    --dark: #0a0c10;
+    --panel: #0e1117;
+    --panel2: #12161d;
+    --border: #2a3039;
+    --red: #8e1d29;
+    --red-bright: #c63a46;
+    --cream: #e7dfd2;
+    --muted: #898c92;
+    --green: #789c7b;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #20242b;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(130, 18, 31, 0.18),
+        transparent 65%
+    );
+    filter: blur(20px);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.75),
+            transparent 35%,
+            transparent 65%,
+            rgba(0,0,0,.75)
+        );
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(950px, 90%);
+    text-align: center;
+}
+
+.archive-label {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: #9b9891;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 30px 0 20px;
+    font-size: clamp(60px, 12vw, 155px);
+    line-height: .78;
+    letter-spacing: -0.07em;
+    font-weight: 700;
+    color: #e9e1d4;
+    text-shadow:
+        0 0 8px rgba(198,58,70,.25),
+        0 10px 40px rgba(0,0,0,.9);
+}
+
+.hero h1 span {
+    color: #a72230;
+}
+
+.hero-subtitle {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #aaa49b;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.transmission {
+    width: min(650px, 100%);
+    margin: 32px auto 0;
+    padding: 13px 15px;
+    text-align: left;
+    border: 1px solid #2d343e;
+    background: rgba(7,9,13,.82);
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: #7e858e;
+}
+
+.transmission strong {
+    color: #c13a45;
+}
+
+.enter-button {
+    display: inline-flex;
+    margin-top: 30px;
+    padding: 14px 20px;
+    border: 1px solid #64242d;
+    background: #130b0e;
+    color: #d8cec0;
+    text-decoration: none;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 11px;
+    letter-spacing: .15em;
+    transition: .2s ease;
+}
+
+.enter-button:hover,
+.enter-button:focus {
+    background: #211015;
+    border-color: #c13a45;
+    color: white;
+    outline: none;
+}
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+main {
+    padding: 65px 0 100px;
+}
+
+.container {
+    width: min(1180px, 92%);
+    margin: auto;
+}
+
+.archive-header {
+    border-top: 1px solid #252a31;
+    padding-top: 28px;
+}
+
+.archive-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.archive-header h2 {
+    margin: 0;
+    font-size: clamp(34px, 5vw, 55px);
+    letter-spacing: -.04em;
+}
+
+.file-count {
+    font-family: "Courier New", monospace;
+    color: #737a84;
+    font-size: 11px;
+}
+
+/* =========================================================
+   FILTERS
+   ========================================================= */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 25px 0 35px;
+}
+
+.filter {
+    border: 1px solid #303741;
+    background: #0d1015;
+    color: #9399a1;
+    padding: 10px 13px;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.filter:hover,
+.filter.active {
+    color: #fff;
+    background: #1b0d11;
+    border-color: #a52c37;
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(19,23,30,.98),
+            rgba(8,10,14,.98)
+        );
+    border: 1px solid #272e37;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #4b3136;
+}
+
+.poster {
+    height: 205px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(151,27,40,.5), transparent 35%),
+        linear-gradient(145deg, #151922, #260b10 55%, #07090c);
+}
+
+.poster::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            rgba(255,255,255,.025) 4px
+        );
+}
+
+.poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 35%,
+        rgba(0,0,0,.85)
+    );
+}
+
+.poster-title {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 15px;
+    font-size: 30px;
+    line-height: .95;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-shadow: 0 4px 25px #000;
+}
+
+.card-content {
+    padding: 19px;
+}
+
+.metadata {
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    letter-spacing: .08em;
+    color: #777f89;
+    text-transform: uppercase;
+}
+
+.card h3 {
+    font-size: 25px;
+    margin: 9px 0;
+}
+
+.card-description {
+    margin: 0;
+    color: #999a98;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 7px;
+    border: 1px solid #3b424c;
+    color: #b4aea4;
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    letter-spacing: .08em;
+}
+
+.open-file {
+    display: block;
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #303741;
+    background: #0c0f14;
+    color: #b6b9bd;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.open-file:hover,
+.open-file:focus {
+    border-color: #a62e39;
+    background: #1a0d11;
+    color: #fff;
+}
+
+/* =========================================================
+   EDITORIAL NOTE
+   ========================================================= */
+
+.editorial-note {
+    margin-top: 45px;
+    padding: 25px;
+    border-left: 3px solid #8f202c;
+    background: #0d1015;
+    color: #96958f;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.editorial-note strong {
+    color: #ddd4c8;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    border-top: 1px solid #20252d;
+    padding: 30px 0 60px;
+    color: #6f7781;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: .04em;
+}
+
+footer a {
+    color: #8f98a3;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+dialog {
+    width: min(680px, 92%);
+    padding: 0;
+    background: #0b0e13;
+    color: #e7dfd2;
+    border: 1px solid #4a515c;
+    box-shadow: 0 30px 100px rgba(0,0,0,.9);
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,.82);
+}
+
+.modal-top {
+    padding: 12px 15px;
+    border-bottom: 1px solid #303741;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    color: #8c949e;
+}
+
+.close-modal {
+    background: #181c22;
+    border: 1px solid #3b424c;
+    color: #b7bdc4;
+    cursor: pointer;
+    padding: 5px 9px;
+}
+
+.close-modal:hover {
+    background: #43131a;
+    border-color: #9d2b37;
+}
+
+.modal-content {
+    padding: 30px;
+}
+
+.modal-content h2 {
+    font-size: 42px;
+    margin: 0 0 8px;
+}
+
+.modal-content p {
+    color: #aaa69f;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.modal-meta {
+    font-family: "Courier New", monospace;
+    color: #7d858f;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.empty {
+    grid-column: 1 / -1;
+    padding: 60px 20px;
+    text-align: center;
+    border: 1px dashed #303741;
+    color: #707780;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .archive-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .hero {
+        min-height: 90vh;
+    }
+
+    .hero h1 {
+        font-size: 62px;
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+    }
+
+    .archive-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .archive-header-row {
+        display: block;
+    }
+
+    .file-count {
+        display: block;
+        margin-top: 8px;
+    }
+
+    .poster {
+        height: 215px;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+
+    .modal-content h2 {
+        font-size: 34px;
+    }
+}
+
+/* Accessibility */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #d14a54;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="archive-label">
+            AVIONPRITHVII PRESENTS / CLASSIFIED MEDIA ARCHIVE
+        </div>
+
+        <h1>
+            THE<br>
+            <span>OTHER SIDE</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Movies and series for nights when ordinary stories
+            aren't enough. Horror, psychological dread, dark crime,
+            mystery and hidden gems — curated with a little obsession.
+        </p>
+
+        <div class="transmission">
+            <strong>TRANSMISSION //</strong>
+            Archive online. No account required.
+            No visitor data collected. Browse locally.
+        </div>
+
+        <a href="#archive" class="enter-button">
+            ENTER THE ARCHIVE ↓
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     ARCHIVE
+     ===================================================== -->
+
+<main id="archive">
+
+    <div class="container">
+
+        <section class="archive-header">
+
+            <div class="archive-header-row">
+
+                <h2>THE ARCHIVE</h2>
+
+                <div class="file-count" id="fileCount">
+                    6 FILES
+                </div>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="filters" aria-label="Movie and series categories">
+
+                <button class="filter active" data-filter="all">
+                    ALL
+                </button>
+
+                <button class="filter" data-filter="movie">
+                    MOVIES
+                </button>
+
+                <button class="filter" data-filter="series">
+                    SERIES
+                </button>
+
+                <button class="filter" data-filter="horror">
+                    HORROR
+                </button>
+
+                <button class="filter" data-filter="psychological">
+                    PSYCHOLOGICAL
+                </button>
+
+                <button class="filter" data-filter="crime">
+                    DARK CRIME
+                </button>
+
+                <button class="filter" data-filter="thriller">
+                    THRILLER
+                </button>
+
+                <button class="filter" data-filter="mystery">
+                    MYSTERY
+                </button>
+
+            </div>
+
+
+            <!-- MOVIE / SERIES GRID -->
+
+            <div class="archive-grid" id="archiveGrid"></div>
+
+
+            <div class="editorial-note">
+
+                <strong>WHY THIS EXISTS.</strong>
+                <br>
+
+                The Other Side is an evolving recommendation archive
+                by <strong>Avionprithvii</strong> — built for people
+                who would rather discover a disturbing hidden gem
+                than scroll the same top-10 list again.
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer>
+
+    <div class="container">
+
+        THE OTHER SIDE / AVIONPRITHVII / ARCHIVE 2026
+
+        &nbsp; · &nbsp;
+
+        <a
+            href="https://www.instagram.com/avionprithvii/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Instagram
+        </a>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     DETAILS MODAL
+     ===================================================== -->
+
+<dialog id="movieModal">
+
+    <div class="modal-top">
+
+        <span id="modalMeta">
+            ARCHIVE FILE
+        </span>
+
+        <button
+            class="close-modal"
+            id="closeModal"
+            aria-label="Close recommendation"
+        >
+            X
+        </button>
+
+    </div>
+
+
+    <div class="modal-content">
+
+        <div class="modal-meta" id="modalSmallMeta"></div>
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDescription"></p>
+
+        <div id="modalTags"></div>
+
+    </div>
+
+</dialog>
+
+
+<script>
+
+/* =========================================================
+   THE OTHER SIDE DATABASE
+   ========================================================= */
+
+const recommendations = [
+
+    {
+        title: "The Wailing",
+        type: "movie",
+        genres: ["horror", "mystery", "thriller"],
+        country: "South Korea",
+        year: "2016",
+        tag: "FOLK HORROR",
+        description:
+        "A slow-burn mystery that keeps changing what you think you understand. Atmospheric, unsettling and best experienced without spoilers."
+    },
+
+    {
+        title: "The Medium",
+        type: "movie",
+        genres: ["horror", "mystery"],
+        country: "Thailand / South Korea",
+        year: "2021",
+        tag: "OCCULT HORROR",
+        description:
+        "Found-footage dread built around belief, possession and an increasingly disturbing family mystery. Not a casual midnight watch."
+    },
+
+    {
+        title: "Shutter",
+        type: "movie",
+        genres: ["horror", "mystery"],
+        country: "Thailand",
+        year: "2004",
+        tag: "SUPERNATURAL",
+        description:
+        "A supernatural mystery where photographs become evidence of something that should not be there. The atmosphere does the heavy lifting."
+    },
+
+    {
+        title: "Mindhunter",
+        type: "series",
+        genres: ["crime", "psychological", "thriller"],
+        country: "United States",
+        year: "2017",
+        tag: "DARK CRIME",
+        description:
+        "Cold, methodical and deeply psychological. A strong pick if the psychology of criminal behaviour interests you more than conventional action."
+    },
+
+    {
+        title: "Dark",
+        type: "series",
+        genres: ["mystery", "psychological", "thriller"],
+        country: "Germany",
+        year: "2017",
+        tag: "TIME MYSTERY",
+        description:
+        "A dense mystery built around family secrets, time and consequences. Give it your attention — this is not background television."
+    },
+
+    {
+        title: "True Detective",
+        type: "series",
+        genres: ["crime", "psychological", "mystery"],
+        country: "United States",
+        year: "2014",
+        tag: "CRIME NOIR",
+        description:
+        "Atmosphere, damaged characters, philosophy and a case that feels larger than the investigation. Especially suited to slow, late-night viewing."
+    }
+
+];
+
+
+/* =========================================================
+   DOM ELEMENTS
+   ========================================================= */
+
+const archiveGrid =
+    document.getElementById("archiveGrid");
+
+const fileCount =
+    document.getElementById("fileCount");
+
+const movieModal =
+    document.getElementById("movieModal");
+
+const closeModal =
+    document.getElementById("closeModal");
+
+const modalTitle =
+    document.getElementById("modalTitle");
+
+const modalDescription =
+    document.getElementById("modalDescription");
+
+const modalMeta =
+    document.getElementById("modalMeta");
+
+const modalSmallMeta =
+    document.getElementById("modalSmallMeta");
+
+const modalTags =
+    document.getElementById("modalTags");
+
+
+/* =========================================================
+   CURRENT FILTER
+   ========================================================= */
+
+let currentFilter = "all";
+
+
+/* =========================================================
+   FILTER LOGIC
+   ========================================================= */
+
+function matchesFilter(item, filter) {
+
+    if (filter === "all") {
+        return true;
+    }
+
+    if (filter === "movie") {
+        return item.type === "movie";
+    }
+
+    if (filter === "series") {
+        return item.type === "series";
+    }
+
+    return item.genres.includes(filter);
+}
+
+
+/* =========================================================
+   RENDER ARCHIVE
+   ========================================================= */
+
+function renderArchive() {
+
+    const filtered =
+        recommendations.filter(item =>
+            matchesFilter(item, currentFilter)
+        );
+
+    fileCount.textContent =
+        `${filtered.length} FILE${filtered.length === 1 ? "" : "S"}`;
+
+
+    if (filtered.length === 0) {
+
+        archiveGrid.innerHTML = `
+            <div class="empty">
+                NO FILES FOUND IN THIS SECTOR.
+            </div>
+        `;
+
+        return;
+    }
+
+
+    archiveGrid.innerHTML =
+        filtered.map((item, index) => {
+
+            return `
+
+                <article class="card">
+
+                    <div class="poster">
+
+                        <div class="poster-title">
+                            ${escapeHTML(item.title)}
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-content">
+
+                        <div class="metadata">
+
+                            ${item.type.toUpperCase()}
+                            ·
+                            ${escapeHTML(item.country)}
+                            ·
+                            ${item.year}
+
+                        </div>
+
+
+                        <h3>
+                            ${escapeHTML(item.title)}
+                        </h3>
+
+
+                        <p class="card-description">
+
+                            ${escapeHTML(item.description)}
+
+                        </p>
+
+
+                        <span class="tag">
+
+                            ${escapeHTML(item.tag)}
+
+                        </span>
+
+
+                        <button
+                            class="open-file"
+                            data-index="${index}"
+                        >
+
+                            OPEN FILE →
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }).join("");
+
+
+    document
+        .querySelectorAll(".open-file")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const filteredItems =
+                    recommendations.filter(item =>
+                        matchesFilter(item, currentFilter)
+                    );
+
+                openRecommendation(
+                    filteredItems[
+                        Number(button.dataset.index)
+                    ]
+                );
+
+            });
+
+        });
+
+}
+
+
+/* =========================================================
+   OPEN RECOMMENDATION
+   ========================================================= */
+
+function openRecommendation(item) {
+
+    if (!item) return;
+
+    modalMeta.textContent =
+        `ARCHIVE FILE // ${item.type.toUpperCase()} // ${item.year}`;
+
+    modalSmallMeta.textContent =
+        `${item.country} · ${item.tag}`;
+
+    modalTitle.textContent =
+        item.title;
+
+    modalDescription.textContent =
+        item.description;
+
+
+    modalTags.innerHTML = "";
+
+    item.genres.forEach(genre => {
+
+        const tag =
+            document.createElement("span");
+
+        tag.className = "tag";
+
+        tag.textContent =
+            genre.toUpperCase();
+
+        modalTags.appendChild(tag);
+
+    });
+
+
+    movieModal.showModal();
+
+}
+
+
+/* =========================================================
+   FILTER BUTTONS
+   ========================================================= */
+
+document
+    .querySelectorAll(".filter")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            document
+                .querySelectorAll(".filter")
+                .forEach(item =>
+                    item.classList.remove("active")
+                );
+
+            button.classList.add("active");
+
+            currentFilter =
+                button.dataset.filter;
+
+            renderArchive();
+
+        });
+
+    });
+
+
+/* =========================================================
+   CLOSE MODAL
+   ========================================================= */
+
+closeModal.addEventListener("click", () => {
+
+    movieModal.close();
+
+});
+
+
+/* Click outside dialog to close */
+
+movieModal.addEventListener("click", event => {
+
+    if (event.target === movieModal) {
+        movieModal.close();
+    }
+
+});
+
+
+/* ESC is automatically supported by <dialog> */
+
+
+/* =========================================================
+   SAFE HTML ESCAPING
+   ========================================================= */
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
+}
+
+
+/* =========================================================
+   INITIAL LOAD
+   ========================================================= */
+
+renderArchive();
+
+</script>
+
+</body>
+</html>
